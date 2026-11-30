@@ -1,4 +1,6 @@
+
 from datetime import datetime
+from travel_options import city_data
 
 
 def create_trip():
@@ -6,8 +8,31 @@ def create_trip():
 
     print("\n========== CREATE A NEW TRIP ==========")
 
-    destination = input("Where would you like to travel? ").strip()
-    state = input("What state is it in? ").strip()
+    # Display available destinations
+    print("\nWhere would you like to travel?")
+    print("\n========== AVAILABLE DESTINATIONS ==========")
+
+    destinations = list(city_data.items())
+
+    for number, (city, information) in enumerate(destinations, start=1):
+        print(f"{number}. {city}, {information['state']}")
+
+    # Let the user select a destination
+    while True:
+        try:
+            choice = int(input("\nEnter the number of your destination: "))
+
+            if 1 <= choice <= len(destinations):
+                destination, information = destinations[choice - 1]
+                state = information["state"]
+                break
+
+            print("Please select a number from the destination list.")
+
+        except ValueError:
+            print("Please enter a valid whole number.")
+
+    print(f"\nYour destination: {destination}, {state}")
 
     # Get travel dates
     while True:
@@ -72,7 +97,7 @@ def create_trip():
         except ValueError:
             print("Please enter a valid amount.")
 
-    # Store all trip information in a dictionary
+    # Store all trip information
     trip = {
         "destination": destination,
         "state": state,
@@ -92,6 +117,7 @@ def create_trip():
     print("\nYour trip has been created successfully!")
 
     return trip
+
 
 
 def add_option_to_trip(trip, category, option, quantity=1):
