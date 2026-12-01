@@ -9,13 +9,13 @@ The long-term goal is to develop TravelMate into a website that combines travel 
 
 ## Phase 1: Project Setup and Research
 
-- [ ] Create a GitHub repository for TravelMate.
-- [ ] Create and complete the README.md file.
-- [ ] Create the projectroadmap.md file.
-- [ ] Research existing Python projects related to travel planning and budgeting.
-- [ ] Read through at least one existing Python codebase.
-- [ ] Attempt to run the existing Python project.
-- [ ] Document findings and useful features in this roadmap.
+- [x] Create a GitHub repository for TravelMate.
+- [x] Create and complete the README.md file.
+- [x] Create the projectroadmap.md file.
+- [x] Research existing Python projects related to travel planning and budgeting.
+- [x] Read through at least one existing Python codebase.
+- [x] Attempt to run the existing Python project.
+- [x] Document findings and useful features in this roadmap.
 
 ### Existing Codebase Research
 
@@ -39,63 +39,63 @@ To be completed after exploring and testing the existing codebase.
 
 ## Phase 2: Main Program Development
 
-- [ ] Create the main Python program.
-- [ ] Develop the main menu and navigation options.
-- [ ] Create a function to start a new trip.
-- [ ] Allow users to enter their destination and travel dates.
-- [ ] Allow users to enter the number of travelers.
-- [ ] Allow users to enter their estimated trip budget.
-- [ ] Organize trip information using Python lists and dictionaries.
-
+- [x] Create the main Python program.
+- [x] Develop the main menu and navigation options.
+- [x] Create a function to start a new trip.
+- [x] Allow users to enter their destination and travel dates.
+- [x] Allow users to enter the number of travelers.
+- [x] Allow users to enter their estimated trip budget.
+- [x] Organize trip information using Python lists and dictionaries.
+- [ ] Test the complete trip creation process
 ---
 
 ## Phase 3: Travel Options
 
 ### Hotels
-- [ ] Create sample hotel information.
-- [ ] Display hotel names, descriptions, and estimated prices.
-- [ ] Allow users to browse and select hotels.
+- [x] Create sample hotel information.
+- [x] Display hotel names, descriptions, and estimated prices.
+- [x] Allow users to browse and select hotels.
 
 ### Restaurants
-- [ ] Create sample restaurant information.
-- [ ] Display restaurant names and estimated costs.
-- [ ] Allow users to browse and select restaurants.
+- [x] Create sample restaurant information.
+- [x] Display restaurant names and estimated costs.
+- [x] Allow users to browse and select restaurants.
 
 ### Attractions
-- [ ] Create sample attraction information.
-- [ ] Display attraction names, descriptions, and estimated prices.
-- [ ] Allow users to browse and select attractions.
+- [x] Create sample attraction information.
+- [x] Display attraction names, descriptions, and estimated prices.
+- [x] Allow users to browse and select attractions.
 
 ### Pet Hotels
-- [ ] Create sample pet hotel information.
-- [ ] Display pet hotel names and estimated prices.
-- [ ] Allow users to browse and select pet accommodations.
-
+- [x] Create sample pet hotel information.
+- [x] Display pet hotel names and estimated prices.
+- [x] Allow users to browse and select pet accommodations.
+- [ ] Test travel options for all 20 destinations.
 ---
 
 ## Phase 4: Budget Calculator
 
-- [ ] Create a function to calculate hotel expenses.
-- [ ] Create a function to calculate restaurant expenses.
-- [ ] Create a function to calculate attraction expenses.
-- [ ] Include pet hotel expenses when applicable.
-- [ ] Calculate the total estimated trip expenses.
-- [ ] Compare total expenses with the user's budget.
-- [ ] Display the remaining budget.
+- [x] Create a function to calculate hotel expenses.
+- [x] Create a function to calculate restaurant expenses.
+- [x] Create a function to calculate attraction expenses.
+- [x] Include pet hotel expenses when applicable.
+- [x] Calculate the total estimated trip expenses.
+- [x] Compare total expenses with the user's budget.
+- [x] Display the remaining budget.
 - [ ] Allow users to update their selections and recalculate expenses.
-
+- [ ] Test budget calculations using different trip scenarios.
 ---
 
 ## Phase 5: Saving and Managing Trips
 
-- [ ] Determine how trip information will be stored.
-- [ ] Create a way to save trip information using JSON files.
-- [ ] Allow users to view previously saved trips.
-- [ ] Allow users to select and open a saved trip.
+- [x] Determine how trip information will be stored.
+- [x] Create a way to save trip information using JSON files.
+- [x] Allow users to view previously saved trips.
+- [x] Allow users to select and open a saved trip.
 - [ ] Allow users to update existing trip information.
 - [ ] Save changes made to existing trips.
 - [ ] Test that trip information remains available after closing and reopening the program.
-
+- [ ] Prevent duplicate saved trips.
 ---
 
 ## Phase 6: Testing and Improvements
