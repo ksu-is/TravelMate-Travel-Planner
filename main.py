@@ -226,6 +226,6 @@ def main():
         else:
             print("\nInvalid selection. Please choose 1-8.")
 
-
 if __name__ == "__main__":
-    main()
+    from gui import run_app
+    run_app()
