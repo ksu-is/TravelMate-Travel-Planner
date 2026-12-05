@@ -778,6 +778,7 @@ class TravelMateApp:
     # BROWSE TRAVEL OPTIONS
     # -----------------------------
 
+   
     def show_options(self, category=None):
         if not self.current_trip:
             messagebox.showinfo(
@@ -810,47 +811,86 @@ class TravelMateApp:
         ]
 
         window = tk.Toplevel(self.root)
-        window.title("Travel Options")
-        window.geometry("650x500")
+        window.title("Manage Travel Options")
+        window.geometry("750x600")
         window.configure(bg=BACKGROUND)
 
         tk.Label(
             window,
-            text=f"{category.replace('_', ' ').title()} in {self.current_trip['destination']}",
+            text=f"{category.replace('_', ' ').title()} in "
+                 f"{self.current_trip['destination']}",
             bg=BACKGROUND,
             fg=NAVY,
             font=("Arial", 17, "bold")
         ).pack(pady=15)
 
-        listbox = tk.Listbox(
+        # Available options
+        tk.Label(
+            window,
+            text="Available Options",
+            bg=BACKGROUND,
+            fg=NAVY,
+            font=("Arial", 12, "bold")
+        ).pack(anchor="w", padx=20)
+
+        available_list = tk.Listbox(
             window,
             font=("Arial", 11),
-            height=12,
+            height=9,
             selectmode=tk.SINGLE
         )
-        listbox.pack(fill="both", expand=True, padx=20, pady=10)
+        available_list.pack(fill="both", expand=True, padx=20, pady=8)
 
         for option in matching:
-            listbox.insert(
+            available_list.insert(
                 tk.END,
                 f"{option['name']} - ${option['price']:.2f}"
             )
 
+        # Currently selected options
+        tk.Label(
+            window,
+            text="Your Selected Options",
+            bg=BACKGROUND,
+            fg=NAVY,
+            font=("Arial", 12, "bold")
+        ).pack(anchor="w", padx=20, pady=(10, 0))
+
+        selected_list = tk.Listbox(
+            window,
+            font=("Arial", 11),
+            height=6,
+            selectmode=tk.SINGLE
+        )
+        selected_list.pack(fill="both", expand=True, padx=20, pady=8)
+
+        def refresh_selected():
+            selected_list.delete(0, tk.END)
+
+            selections = self.current_trip["selections"].get(category, [])
+
+            for option in selections:
+                selected_list.insert(
+                    tk.END,
+                    f"{option['name']} - ${option['price']:.2f}"
+                )
+
+        refresh_selected()
+
+        # Add option
         def add_selected():
-            selection = listbox.curselection()
+            selection = available_list.curselection()
 
             if not selection:
-                messagebox.showwarning("Choose an Option", "Select an option first.")
+                messagebox.showwarning(
+                    "Choose an Option",
+                    "Select an available option first."
+                )
                 return
 
             option = matching[selection[0]]
 
-            quantity = 1
-
-            if category == "hotels":
-                quantity = 1
-            elif category == "pet_hotels":
-                quantity = self.current_trip["pets"]
+            quantity = self.current_trip["pets"] if category == "pet_hotels" else 1
 
             add_option_to_trip(
                 self.current_trip,
@@ -859,23 +899,82 @@ class TravelMateApp:
                 quantity
             )
 
+            refresh_selected()
             messagebox.showinfo(
                 "TravelMate",
                 f"{option['name']} was added to your trip."
             )
 
-            window.destroy()
             self.show_home()
 
+        # Remove option
+        def remove_selected():
+            selection = selected_list.curselection()
+
+            if not selection:
+                messagebox.showwarning(
+                    "Choose an Option",
+                    "Select an option from Your Selected Options first."
+                )
+                return
+
+            index = selection[0]
+            option = self.current_trip["selections"][category][index]
+
+            confirm = messagebox.askyesno(
+                "Remove Option",
+                f"Are you sure you want to remove {option['name']}?"
+            )
+
+            if confirm:
+                self.current_trip["selections"][category].pop(index)
+                refresh_selected()
+
+                messagebox.showinfo(
+                    "TravelMate",
+                    f"{option['name']} was removed from your trip."
+                )
+
+                self.show_home()
+
+        # Buttons
+        button_frame = tk.Frame(window, bg=BACKGROUND)
+        button_frame.pack(fill="x", padx=20, pady=15)
+
         tk.Button(
-            window,
-            text="Add Selected Option",
+            button_frame,
+            text="Add Selected Option +",
             command=add_selected,
             bg=TEAL,
             fg=WHITE,
             relief="flat",
+            font=("Arial", 10, "bold"),
+            padx=15,
             pady=10
-        ).pack(fill="x", padx=20, pady=15)
+        ).pack(side="left", expand=True, fill="x", padx=5)
+
+        tk.Button(
+            button_frame,
+            text="Remove Selected Option -",
+            command=remove_selected,
+            bg="#D9534F",
+            fg=WHITE,
+            relief="flat",
+            font=("Arial", 10, "bold"),
+            padx=15,
+            pady=10
+        ).pack(side="left", expand=True, fill="x", padx=5)
+
+        tk.Button(
+            button_frame,
+            text="Close",
+            command=window.destroy,
+            bg=NAVY,
+            fg=WHITE,
+            relief="flat",
+            padx=15,
+            pady=10
+        ).pack(side="left", expand=True, fill="x", padx=5)
 
     # -----------------------------
     # BUDGET PAGE
